@@ -1,0 +1,89 @@
+/* ============================================================
+   ECHOZONE — 09 REFLECTION PAGE
+   ============================================================ */
+
+.rf-start { border-top: var(--bw) solid var(--line-strong); padding-top: var(--s-5); }
+
+.rf-start__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.rf-start__bar .caption { margin: 0; max-width: 32em; }
+
+@media (max-width: 620px) {
+  .rf-start__bar .btn { width: 100%; }
+}
+
+.rf-topics {
+  margin-top: clamp(28px, 4vw, 48px);
+  border-top: var(--bw) solid var(--line);
+}
+
+.rf-topic {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: var(--gutter);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding-block: 17px;
+  border-bottom: var(--bw) solid var(--line);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.rf-topic:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.rf-topic:hover .rf-topic__t { color: var(--mark); }
+
+.rf-topic__k { color: var(--fg-faint); }
+
+.rf-topic__t {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  color: var(--fg);
+  transition: color var(--t-fast) var(--ease);
+}
+
+@media (max-width: 760px) {
+  .rf-topic { grid-template-columns: 1fr auto; gap: 8px 12px; }
+  .rf-topic__k { grid-column: 1; }
+  .rf-topic__t { grid-column: 1 / -1; }
+}
+
+/* ---- Tabs ---- */
+.rf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: var(--bw) solid var(--line);
+  margin-bottom: clamp(26px, 3.4vw, 40px);
+}
+
+.rf-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 18px;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.rf-tab:hover { color: var(--fg); }
+.rf-tab[aria-selected="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--mark);
+}
+.rf-tab .index { color: var(--fg-faint); }
+.rf-tab[aria-selected="true"] .index { color: var(--mark); }
+
+@media (max-width: 560px) {
+  .rf-tabs { flex-wrap: wrap; }
+  .rf-tabs .spacer { display: none; }
+  .rf-tab { padding-inline: 12px; }
+}
