@@ -1,0 +1,35 @@
+/* ============================================================
+   ECHOZONE — assets/css/tokens.css
+   ------------------------------------------------------------
+   ⚠ 本文件是转发层（facade），不是设计令牌的事实来源。
+
+   阶段 1–2 起，设计系统唯一来源为 src/design/ 五文件：
+     tokens.css      色板 / 字号 / 间距 / 栅格 / 动效时长
+     themes.css      三套视觉空间的语义映射与纸张质感
+     typography.css  8 级层级（覆盖 base.css 的同名规则）
+     motion.css      六个命名动效与降级
+     layout.css      重置 / 栅格 / 四种标准分栏
+
+   保留本文件是为了不改动 10 个 HTML 的 <link> 顺序
+   （计划书第十三章第 9 条：不允许擅自更换项目架构）。
+
+   注意加载顺序：本文件在 base.css 之前，故 typography / layout
+   中的同名规则会被 base.css 覆盖。因此这两个文件在此处只提供
+   「新增能力」（如 .hang-punct、.split-*、动效），不承担覆盖职责。
+   ============================================================ */
+
+@import url("../../src/design/tokens.css");
+@import url("../../src/design/themes.css");
+@import url("../../src/design/motion.css");
+@import url("../../src/design/typography.css");
+@import url("../../src/design/layout.css");
+
+/* ------------------------------------------------------------
+   向后兼容：旧 token 名 → 新语义 token
+   ============================================================ */
+
+:root {
+  --fg-muted-brand: var(--text-brand);   /* 品牌灰，仅装饰 */
+  --mark-text: var(--mark);              /* 文字级强调（空间相关） */
+}
+
