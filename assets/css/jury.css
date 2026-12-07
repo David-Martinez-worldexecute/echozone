@@ -1,0 +1,356 @@
+/* ============================================================
+   ECHOZONE — 12 JURY EXPERIENCE / 评审演示
+   三分钟理解核心创新；演示身份始终可见
+   ============================================================ */
+
+/* ---- 演示模式常驻条 ---- */
+.jr-bar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: var(--void-2);
+  border-bottom: var(--bw) solid var(--line);
+}
+
+.jr-bar__in {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 46px;
+  padding-block: 8px;
+  flex-wrap: wrap;
+}
+
+.jr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mark);
+  border: var(--bw) dashed var(--mark);
+  padding: 4px 9px;
+  border-radius: var(--r-1);
+  flex-shrink: 0;
+}
+
+.jr-badge__dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--mark);
+}
+
+.jr-bar__d {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+.jr-bar__d strong { color: var(--fg); font-weight: 500; }
+
+.jr-bar__exit {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+  transition: color var(--t-fast) var(--ease);
+}
+.jr-bar__exit:hover { color: var(--mark); }
+
+@media (max-width: 760px) {
+  .jr-bar__d { font-size: 0.6875rem; width: 100%; order: 3; }
+  .jr-bar__in .spacer { display: none; }
+}
+
+/* ---- 幕次导航 ---- */
+.jr-acts {
+  position: sticky;
+  top: 46px;
+  z-index: 65;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: var(--bw) solid var(--line);
+}
+
+.jr-acts__in {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.jr-acts__in::-webkit-scrollbar { display: none; }
+
+.jr-actbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 15px;
+  font-size: 0.75rem;
+  color: var(--fg-faint);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.jr-actbtn:first-child { padding-left: 0; }
+.jr-actbtn .n { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; }
+.jr-actbtn:hover { color: var(--fg-muted); }
+.jr-actbtn[data-state="done"] { color: var(--fg-muted); }
+.jr-actbtn[data-state="now"] {
+  color: var(--fg);
+  border-bottom-color: var(--mark);
+}
+.jr-actbtn[data-state="now"] .n { color: var(--mark); }
+.jr-actbtn[data-locked="true"] { cursor: default; opacity: 0.45; }
+
+/* The introduction may wrap. Keep its sticky message, but let the act selector
+   flow below it on narrow/short screens instead of overlapping at a fixed top. */
+@media (max-width: 760px) {
+  .jr-acts { position: relative; top: auto; }
+  .jr-acts__in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .jr-actbtn, .jr-actbtn:first-child { padding: 10px 6px; min-height: 44px; min-width: 0; white-space: normal; justify-content: center; gap: 5px; }
+  .jr-actbtn .n { flex-shrink: 0; }
+}
+@media (max-height: 460px) {
+  .jr-bar, .jr-acts { position: relative; top: auto; }
+}
+
+/* ---- 幕 ---- */
+.jr-act {
+  padding-block: clamp(40px, 6vw, 86px) clamp(56px, 8vw, 110px);
+  animation: jrIn var(--t-slow) var(--ease-out);
+}
+
+@keyframes jrIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jr-act { animation: none; }
+}
+
+.jr-stage--center {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--s-5);
+  min-height: 64vh;
+  align-content: center;
+}
+
+.jr-thread { opacity: 0.9; }
+
+.jr-actno {
+  color: var(--mark);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.jr-big {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 5.6vw, 4.2rem);
+  line-height: 1.18;
+  letter-spacing: -0.026em;
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.jr-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+  margin: 0 0 var(--s-5);
+}
+
+.jr-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.82;
+  color: var(--fg-muted);
+  max-width: 42em;
+  margin: 0 0 clamp(30px, 4vw, 52px);
+}
+.jr-lead strong { color: var(--fg); font-weight: 500; }
+.jr-stage--center .jr-lead { margin-inline: auto; }
+
+/* 首幕三项信息 */
+.jr-meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: clamp(20px, 4vw, 60px);
+  justify-content: center;
+  padding-block: var(--s-5);
+  border-top: var(--bw) solid var(--line);
+  border-bottom: var(--bw) solid var(--line);
+  margin-block: var(--s-4);
+}
+.jr-meta p {
+  margin: 7px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 620px) {
+  .jr-meta { grid-template-columns: 1fr; gap: 18px; text-align: left; justify-items: start; }
+}
+
+/* ---- 第二幕：选句 ---- */
+.jr-picks { border-top: var(--bw) solid var(--line-strong); }
+
+.jr-pick {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: var(--gutter);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding-block: 18px;
+  border-bottom: var(--bw) solid var(--line);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.jr-pick:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.jr-pick:hover .jr-pick__t { color: var(--mark); }
+
+.jr-pick__t {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  transition: color var(--t-fast) var(--ease);
+}
+
+@media (max-width: 760px) {
+  .jr-pick { grid-template-columns: 1fr auto; gap: 8px 12px; }
+  .jr-pick__t { grid-column: 1 / -1; }
+}
+
+.jr-own {
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: var(--bw) solid var(--line);
+}
+
+/* ---- 提示条 ---- */
+.jr-next-hint {
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: var(--s-5);
+  border-top: var(--bw) solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+.jr-next-hint p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--fg-muted);
+}
+
+/* ---- 第五幕：修正 AI ---- */
+.jr-correct {
+  border: var(--bw) solid var(--line-strong);
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.jr-correct__claim {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  line-height: 1.58;
+  margin: 16px 0 20px;
+  max-width: 28em;
+}
+
+.jr-correct__why {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--fg-muted);
+  padding-left: 14px;
+  border-left: 1px solid var(--line-strong);
+  margin-bottom: 24px;
+  max-width: 40em;
+}
+
+.jr-correct__result {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: var(--bw) solid var(--line);
+  min-height: 3em;
+}
+
+.jr-correct__out {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  margin: 0;
+}
+
+/* ---- 第七幕：时间折页 ---- */
+.jr-fold {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  border: var(--bw) solid var(--line-strong);
+}
+
+@media (max-width: 760px) {
+  .jr-fold { grid-template-columns: 1fr; }
+}
+
+.jr-fold__side { padding: clamp(20px, 2.8vw, 34px); }
+.jr-fold__side--past { background: color-mix(in srgb, var(--fg) 3%, transparent); }
+.jr-fold__side--now { background: color-mix(in srgb, var(--mark) 6%, transparent); }
+.jr-fold__crease { background: var(--line-strong); }
+
+@media (max-width: 760px) {
+  .jr-fold__crease { height: 1px; }
+}
+
+.jr-fold__side .index { display: block; margin-bottom: 14px; }
+.jr-fold__side--now .index { color: var(--mark); }
+
+.jr-fold__q {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.jr-fold__diff {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: var(--bw) solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--fg-muted);
+}
+
+/* ---- 结语回顾 ---- */
+.jr-recap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0;
+  border-top: var(--bw) solid var(--line);
+  width: 100%;
+  text-align: left;
+  margin-top: var(--s-5);
+}
+
+.jr-recap__i {
+  padding: 18px 16px 20px 0;
+  border-bottom: var(--bw) solid var(--line);
+  border-right: var(--bw) solid var(--line);
+}
+.jr-recap__i:last-child { border-right: 0; }
+
+.jr-recap__i .index { display: block; margin-bottom: 9px; color: var(--mark); }
+.jr-recap__i p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--fg-muted);
+}
