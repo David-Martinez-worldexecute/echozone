@@ -1,0 +1,521 @@
+/* ============================================================
+   ECHOZONE — 05 REVEAL / 思想显影
+   一个「有仪式感的处理过程」的排版语言
+   ============================================================ */
+
+.reveal {
+  display: grid;
+  gap: 0;
+  border-top: var(--bw) solid var(--line-strong);
+}
+
+/* ---- 阶段轨道 ---- */
+.reveal__rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 14px;
+  border-bottom: var(--bw) solid var(--line);
+  margin-bottom: clamp(28px, 4vw, 52px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.reveal__rail::-webkit-scrollbar { display: none; }
+
+.reveal__step {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1px auto;
+  gap: 10px;
+  align-items: start;
+  padding: 0 0 16px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--fg-faint);
+  transition: color var(--t-fast) var(--ease);
+  background: none;
+  border: 0;
+}
+
+.reveal__step-n {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal__step-b {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal__step-b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-mid) var(--ease-out);
+}
+
+.reveal__step-t {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.reveal__step[data-state="done"] { color: var(--fg-muted); }
+.reveal__step[data-state="done"] .reveal__step-b::after { transform: scaleX(1); opacity: 0.4; }
+.reveal__step[data-state="now"] { color: var(--fg); }
+.reveal__step[data-state="now"] .reveal__step-b::after { transform: scaleX(1); }
+.reveal__step[data-state="todo"] { cursor: default; }
+.reveal__step[data-state="todo"]:hover { color: var(--fg-muted); }
+
+.reveal__step:hover .reveal__step-b { background: var(--line-strong); }
+
+@media (max-width: 760px) {
+  .reveal__rail {
+    grid-template-columns: repeat(7, 84px);
+    padding-bottom: 4px;
+  }
+  .reveal__step-t { font-size: 0.6875rem; }
+}
+
+/* ---- 舞台 ---- */
+.reveal__stage {
+  min-height: 380px;
+  position: relative;
+}
+
+.reveal__panel {
+  animation: rvIn var(--t-slow) var(--ease-out);
+}
+
+@keyframes rvIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal__panel { animation: none; }
+}
+
+/* ---- 底部控制 ---- */
+.reveal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: var(--bw) solid var(--line);
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.reveal__hint { display: flex; flex-direction: column; gap: 3px; }
+.reveal__hint .index { color: var(--mark); }
+.reveal__note { font-size: 0.8125rem; color: var(--fg-muted); }
+
+.reveal.is-paused .reveal__stage { opacity: 1; }
+.reveal.is-paused :is(.reveal__panel, .rv-word, .rv-view) { animation-play-state: paused !important; }
+.reveal.is-paused .reveal__stage::after {
+  content: "已暂停";
+  position: absolute;
+  top: 10px; right: 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  color: var(--mark);
+}
+
+/* ============================================================
+   阶段 01 · 原话
+   ============================================================ */
+.rv-quote { max-width: 30em; }
+
+.rv-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rv-quote__t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3.1vw, 2.15rem);
+  line-height: 1.58;
+  letter-spacing: -0.012em;
+  margin: 0;
+  color: var(--fg);
+  position: relative;
+  padding-left: 22px;
+}
+.rv-quote__t::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0.42em; bottom: 0.42em;
+  width: 1px;
+  background: var(--mark);
+}
+
+/* ============================================================
+   阶段 02 · 关键词
+   ============================================================ */
+.rv-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+  color: var(--fg-muted);
+  max-width: 32em;
+  margin-bottom: 26px;
+}
+
+.rv-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.rv-word {
+ display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  padding: 11px 16px;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-1);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  animation: wordIn 620ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+@keyframes wordIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-word { animation: none; }
+}
+
+.rv-word:hover { border-color: var(--mark); background: color-mix(in srgb, var(--mark) 5%, transparent); }
+
+.rv-word__t {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.rv-word__k {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.rv-word[data-type="judge"] { border-style: dashed; border-color: var(--mark); }
+.rv-word[data-type="judge"] .rv-word__k { color: var(--mark); }
+
+.rv-wordpanel {
+  margin-top: 8px;
+  border-top: var(--bw) solid var(--line);
+  padding-top: 18px;
+  animation: rvIn var(--t-mid) var(--ease-out);
+}
+.rv-wordpanel__in { display: flex; gap: 14px; align-items: flex-start; }
+.rv-wordpanel p { margin: 0; font-size: 0.9rem; line-height: 1.75; color: var(--fg-muted); max-width: 34em; }
+
+.rv-note { margin-top: 22px; max-width: 40em; }
+
+/* ============================================================
+   阶段 03 · 事实 / 感受
+   ============================================================ */
+.rv-layers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 3vw, 46px);
+}
+
+@media (max-width: 820px) {
+  .rv-layers { grid-template-columns: 1fr; gap: 34px; }
+}
+
+.rv-layer__h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: var(--bw) solid var(--line);
+  margin-bottom: 18px;
+}
+.rv-layer--fact .rv-layer__h { border-bottom-color: color-mix(in srgb, var(--tone-fact) 27%, transparent); }
+.rv-layer--feel .rv-layer__h { border-bottom-color: color-mix(in srgb, var(--tone-feel) 27%, transparent); }
+
+.rv-list { list-style: none; padding: 0; margin: 0; }
+
+.rv-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.rv-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: 1px;
+  background: var(--fg-faint);
+}
+
+.rv-list--feel li::before { background: var(--mark); }
+
+.rv-list--feel li {
+  display: grid;
+  gap: 3px;
+}
+.rv-list--feel strong {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.rv-list--feel span {
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   阶段 04 · 模式
+   ============================================================ */
+.rv-patterns { display: grid; gap: 0; }
+
+.rv-pattern {
+  padding-block: clamp(20px, 3vw, 32px);
+  border-top: var(--bw) solid var(--line);
+}
+.rv-pattern:last-child { border-bottom: var(--bw) solid var(--line); }
+
+.rv-pattern__h { margin-bottom: 14px; }
+
+.rv-pattern__t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.1vw, 1.55rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  margin: 0 0 16px;
+  max-width: 26em;
+}
+
+.rv-pattern__why p {
+  font-size: 0.875rem;
+  line-height: 1.78;
+  color: var(--fg-muted);
+  max-width: 38em;
+  margin: 0;
+}
+.rv-pattern__why .index {
+  color: var(--mark);
+  margin-right: 8px;
+}
+
+.rv-alt-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 3px;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.rv-alt-toggle:hover { color: var(--mark); border-color: var(--mark); }
+.rv-alt-sign { font-family: var(--font-mono); }
+
+.rv-alt {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-left: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  animation: rvIn var(--t-mid) var(--ease-out);
+}
+.rv-alt p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.78;
+  color: var(--fg-muted);
+  max-width: 36em;
+}
+
+/* ============================================================
+   阶段 05 · 视角
+   ============================================================ */
+.rv-views { display: grid; gap: 0; }
+
+.rv-view {
+  padding-block: clamp(20px, 3vw, 30px);
+  border-top: var(--bw) solid var(--line);
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+  animation: rvIn 700ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.rv-view:last-child { border-bottom: var(--bw) solid var(--line); }
+
+@media (max-width: 760px) {
+  .rv-view { grid-template-columns: 1fr; gap: 8px; }
+}
+
+.rv-view__who {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: var(--mark);
+  line-height: 1.7;
+}
+
+.rv-view__body {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.18rem);
+  line-height: 1.78;
+  margin: 0;
+  color: var(--fg);
+  max-width: 32em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv-view { animation: none; }
+}
+
+/* ============================================================
+   阶段 06 · 校准
+   ============================================================ */
+.rv-tunes { display: grid; gap: 0; }
+
+.rv-tune {
+  padding-block: 22px;
+  border-top: var(--bw) solid var(--line);
+}
+.rv-tune:last-child { border-bottom: var(--bw) solid var(--line); }
+
+.rv-tune__q {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.68;
+  margin: 0 0 16px;
+  max-width: 30em;
+}
+
+.rv-verdicts { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.rv-verdict {
+  min-height: 36px;
+  padding: 0 14px;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-1);
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+}
+.rv-verdict:hover { border-color: var(--fg); color: var(--fg); }
+.rv-verdict[aria-pressed="true"] {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.rv-editbox { margin-top: 14px; animation: rvIn var(--t-mid) var(--ease-out); }
+.rv-editbox .index { display: block; margin-bottom: 7px; }
+
+/* ============================================================
+   阶段 07 · 镜像卡
+   ============================================================ */
+.mirrorcard {
+  border: var(--bw) solid var(--line-strong);
+  padding: clamp(22px, 3.6vw, 46px);
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--mark) 4%, transparent), transparent 38%);
+  position: relative;
+}
+
+.mirrorcard::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 1px; height: 100%;
+  background: var(--mark);
+  opacity: 0.5;
+}
+
+.mirrorcard__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: var(--bw) solid var(--line);
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.mirrorcard__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.6vw, 1.95rem);
+  line-height: 1.42;
+  letter-spacing: -0.014em;
+  font-weight: 500;
+  margin: 0 0 18px;
+  max-width: 24em;
+}
+
+.mirrorcard__line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1.72;
+  color: var(--mark);
+  margin: 0;
+  max-width: 26em;
+  text-wrap: pretty;
+}
+
+.mirrorcard__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 3vw, 44px);
+}
+
+@media (max-width: 760px) {
+  .mirrorcard__grid { grid-template-columns: 1fr; gap: 26px; }
+}
+
+.mirrorcard__keep {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin: 0;
+  color: var(--fg);
+}
+
+.mirrorcard__ask {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  margin: 0;
+  color: var(--fg-muted);
+}
