@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>此间实验室 / LAB — 原理与流程</title>
+<meta name="description" content="此间如何处理一句话：原话提取、事实与感受区分、思维模式推测、多视角生成、用户校准、记录沉淀。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/signage.css">
+<link rel="stylesheet" href="assets/css/lab.css">
+</head>
+<body data-space="interface">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="nav" data-nav="lab"></header>
+
+<main id="main">
+<section class="section section--tight">
+  <div class="shell">
+
+    <div class="chapter">
+      <span class="index">07 / LAB</span>
+      <h1 class="h1">此间实验室</h1>
+      <p class="caption">
+        这一页不讲理念，只拆开机制：一句话进入系统之后，
+        到底经过了哪六步，以及每一步为什么必须存在。
+      </p>
+    </div>
+
+    <!-- 流水线 -->
+    <div class="lab-pipe" data-lab-pipe></div>
+
+    <!-- 交互演示台 -->
+    <div class="lab-bench">
+      <div class="lab-bench__h">
+        <p class="index">INTERACTIVE BENCH / 交互演示台</p>
+        <p class="lab-bench__d">
+          选一步，看它实际加工了什么。所有内容为演示语料。
+        </p>
+      </div>
+      <div class="lab-tabs" role="tablist" data-lab-tabs></div>
+      <div class="lab-view" data-lab-view></div>
+    </div>
+
+    <!-- 技术边界 -->
+    <div class="lab-limits">
+      <div class="lab-limits__h">
+        <p class="index">WHAT THIS IS NOT / 边界</p>
+        <h2 class="h2">这套机制刻意不做的事</h2>
+      </div>
+      <div class="lab-limits__grid">
+        <div class="lab-limit">
+          <span class="index">01</span>
+          <p>不做人格测评。没有任何分数、类型、雷达图。人格不是一个可以被一次性测量的东西。</p>
+        </div>
+        <div class="lab-limit">
+          <span class="index">02</span>
+          <p>不做情绪识别。不通过用词推测你的心理状态并给出「你现在很焦虑」这类判断。</p>
+        </div>
+        <div class="lab-limit">
+          <span class="index">03</span>
+          <p>不做无限追问。七个阶段走完就是走完了，不制造「再聊一句会更清楚」的错觉。</p>
+        </div>
+        <div class="lab-limit">
+          <span class="index">04</span>
+          <p>不做记忆黑箱。所有被保存的内容你都能逐条看见、逐条删除。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 可信度层级 -->
+    <div class="lab-tier">
+      <p class="index">DATA MODEL / 五层可信度</p>
+      <h2 class="h2" style="margin-top:16px">每一条输出都必须属于其中一层</h2>
+      <div class="lab-tiers" data-lab-tiers></div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer data-footer></footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/core/contracts.js"></script>
+<script src="assets/js/services/reflections.js"></script>
+<script src="assets/js/services/api.js"></script>
+<script src="assets/js/ui/state.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/corpus.js"></script>
+<script src="assets/js/lab.js"></script>
+</body>
+</html>
