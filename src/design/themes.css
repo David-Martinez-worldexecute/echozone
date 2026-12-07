@@ -1,0 +1,83 @@
+/* ECHOZONE / three semantic spaces. Values are consumed through shared tokens. */
+[data-space="interface"] {
+  --bg: var(--paper);
+  --bg-raised: #fbfaf7;
+  --fg: var(--text-primary);
+  --fg-muted: var(--text-secondary);
+  --fg-faint: var(--text-faint);
+  --fg-brand: var(--text-brand);
+  --line: var(--rule);
+  --line-strong: var(--rule-strong);
+  --mark: var(--accent-text);
+  --mark-deco: var(--accent-mark);
+  --field: #fbfaf7;
+  --selection: rgba(166, 93, 80, 0.18);
+  --tone-fact: #3f6151;
+  --tone-feel: #6d4e33;
+  --tone-guess: var(--accent-text);
+  --tone-confirm: var(--ink);
+  color-scheme: light;
+}
+
+[data-space="archive"] {
+  --bg: #f7f5f0;
+  --bg-raised: #fbf9f4;
+  --fg: var(--text-primary);
+  --fg-muted: var(--text-secondary);
+  --fg-faint: var(--text-faint);
+  --fg-brand: var(--text-brand);
+  --line: var(--rule);
+  --line-strong: var(--rule-strong);
+  --mark: var(--accent-text);
+  --mark-deco: var(--accent-mark);
+  --field: #fbf9f4;
+  --selection: rgba(166, 93, 80, 0.18);
+  --tone-fact: #3f6151;
+  --tone-feel: #6d4e33;
+  --tone-guess: var(--accent-text);
+  --tone-confirm: var(--ink);
+  color-scheme: light;
+}
+
+/* The root owns the preference; the body owns the active space.
+   Set both so a body's local light tokens cannot shadow the dark preference. */
+[data-space="reflection"],
+:root[data-theme="dark"],
+:root[data-theme="dark"] body,
+body[data-theme="dark"] {
+  --bg: var(--void);
+  --bg-raised: var(--void-2);
+  --fg: #edeae3;
+  --fg-muted: #b8b6af;
+  --fg-faint: #9c9a94;
+  --fg-brand: #d0cec7;
+  --text-placeholder: #c4c2bb;
+  --text-tertiary: #c4c2bb;
+  --line: rgba(237, 234, 227, 0.14);
+  --line-strong: rgba(237, 234, 227, 0.28);
+  --mark: #d08a79;
+  --mark-deco: #c4796a;
+  --field: rgba(237, 234, 227, 0.04);
+  --selection: rgba(196, 121, 106, 0.28);
+  --tone-fact: #8fb3a0;
+  --tone-feel: #d4ac83;
+  --tone-guess: #d08a79;
+  --tone-confirm: #edeae3;
+  --paper-2: var(--void-2);
+  --paper-3: var(--void-3);
+  --shadow-pop: 0 24px 60px -28px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Solid surfaces make text contrast independent of decorative gradients. */
+body { background-image: none; }
+
+/* Theme color changes are immediate, including in throttled background tabs.
+   Existing transform/opacity feedback remains available. */
+[data-space] :is(.nav__link, .num, .btn, .chip, .field, .entry__input, .ls-input, .rf-tab, .space-card__n) {
+  transition-property: opacity, transform;
+}
+
+[data-space] .tag--demo { color: var(--mark); }
+
+::selection { background: var(--selection); color: inherit; }
