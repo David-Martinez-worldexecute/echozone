@@ -1,0 +1,166 @@
+/* ============================================================
+   ECHOZONE — 14 LISTEN / 倾听（沉浸空间）
+   一张白纸优先；装饰最少
+   ============================================================ */
+
+.ls-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(26px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(26px, 3.4vw, 44px);
+  border-bottom: var(--bw) solid var(--line-strong);
+}
+
+@media (max-width: 900px) {
+  .ls-head { grid-template-columns: 1fr; gap: 30px; align-items: start; }
+}
+
+.ls-t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.2vw, 3.1rem);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  font-weight: 500;
+  margin: 18px 0 0;
+}
+
+.ls-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.ls-mode {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  padding: 15px 16px;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-1);
+  cursor: pointer;
+  transition: all var(--t-fast) var(--ease);
+}
+.ls-mode:hover { border-color: var(--line-strong); }
+.ls-mode[aria-checked="true"] {
+  border-color: var(--mark);
+  background: color-mix(in srgb, var(--mark) 7%, transparent);
+}
+.ls-mode[aria-checked="true"] .index { color: var(--mark); }
+
+.ls-mode__t { font-family: var(--font-serif); font-size: 1.0625rem; }
+.ls-mode__d { font-size: 0.75rem; color: var(--fg-muted); }
+
+/* ---- 引导提示 ---- */
+.ls-prompt {
+  margin-top: clamp(24px, 3vw, 38px);
+  padding: clamp(18px, 2.4vw, 28px);
+  border: var(--bw) solid var(--line);
+  border-left: 2px solid var(--mark);
+  animation: rvIn var(--t-mid) var(--ease-out);
+}
+.ls-prompt .index { color: var(--mark); display: block; margin-bottom: 12px; }
+.ls-prompt__q {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.6;
+  margin: 0 0 18px;
+  max-width: 30em;
+}
+
+/* ---- 写作区 ---- */
+.ls-writer { margin-top: clamp(28px, 3.6vw, 48px); }
+
+.ls-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-top: var(--bw) solid var(--line-strong);
+  border-bottom: var(--bw) solid var(--line-strong);
+  padding: clamp(20px, 3vw, 34px) 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.85;
+  letter-spacing: 0;
+  color: var(--fg);
+  resize: vertical;
+  min-height: 9em;
+}
+.ls-input::placeholder { color: var(--text-placeholder); }
+.ls-input:focus { outline: none; border-color: var(--mark); }
+
+.ls-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+@media (max-width: 680px) {
+  .ls-bar .spacer { display: none; }
+  .ls-bar > .row:last-child { width: 100%; }
+  .ls-bar > .row:last-child .btn { flex: 1; }
+}
+
+.ls-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 语音 */
+.ls-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease);
+}
+.ls-voice:hover { color: var(--fg); }
+.ls-voice[aria-pressed="true"] { color: var(--mark); }
+
+.ls-voice__ico {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1.4px solid currentColor;
+  flex-shrink: 0;
+}
+.ls-voice[aria-pressed="true"] .ls-voice__ico {
+  background: var(--mark);
+  border-color: var(--mark);
+  animation: pulse 1.5s var(--ease) infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls-voice[aria-pressed="true"] .ls-voice__ico { animation: none; }
+}
+
+.ls-note { margin-top: 16px; max-width: 44em; }
+
+/* ---- 安全提示 ---- */
+.ls-safety {
+  margin-top: clamp(26px, 3.4vw, 42px);
+  padding: clamp(20px, 3vw, 32px);
+  border: var(--bw) solid var(--mark);
+  background: color-mix(in srgb, var(--mark) 9%, transparent);
+  animation: rvIn var(--t-mid) var(--ease-out);
+}
+.ls-safety .index { color: var(--mark); display: block; margin-bottom: 14px; }
+.ls-safety__t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+.ls-safety__d {
+  font-size: 0.9375rem;
+  line-height: 1.85;
+  color: var(--fg-muted);
+  margin: 0 0 10px;
+  max-width: 44em;
+}
+.ls-safety__d strong { color: var(--fg); font-weight: 500; }
