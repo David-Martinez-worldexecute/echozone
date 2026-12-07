@@ -1,0 +1,245 @@
+/* ============================================================
+   ECHOZONE — 07 ECHO FIELD / 回声场
+   有空间感，但信息必须清晰：节点分层、虚线=未确认
+   ============================================================ */
+
+.echo {
+  border-top: var(--bw) solid var(--line-strong);
+}
+
+.echo__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+  padding-block: 18px 20px;
+  border-bottom: var(--bw) solid var(--line);
+}
+
+.echo__src {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  margin: 8px 0 0;
+  max-width: 34em;
+  color: var(--fg);
+}
+
+.echo__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.echo__lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+}
+
+.echo__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.2px solid var(--fg-muted);
+  flex-shrink: 0;
+}
+.echo__dot[data-t="quote"] { background: var(--fg); border-color: var(--fg); }
+.echo__dot[data-t="word"] { background: var(--fg-muted); border-color: var(--fg-muted); }
+.echo__dot[data-t="feel"] { background: transparent; border-color: var(--tone-feel); }
+.echo__dot[data-t="event"] { background: transparent; border-color: var(--tone-fact); }
+.echo__dot[data-t="pending"] { background: transparent; border-color: var(--mark); border-style: dashed; }
+
+/* ---- 主体 ---- */
+.echo__body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0;
+  border-bottom: var(--bw) solid var(--line);
+}
+
+@media (max-width: 940px) {
+  .echo__body { grid-template-columns: 1fr; }
+}
+
+.echo__canvas {
+  position: relative;
+  min-height: 440px;
+  height: 52vh;
+  max-height: 580px;
+  border-right: var(--bw) solid var(--line);
+  overflow: hidden;
+}
+
+@media (max-width: 940px) {
+  .echo__canvas {
+    border-right: 0;
+    border-bottom: var(--bw) solid var(--line);
+    height: 400px;
+    min-height: 0;
+  }
+}
+
+.echo__svg { width: 100%; height: 100%; display: block; }
+
+/* 连线 */
+.echo__link {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.echo__link--pending {
+  stroke: var(--mark);
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+
+/* 节点 */
+.echo__node { cursor: pointer; }
+.echo__hit { fill: transparent; }
+
+.echo__c {
+  fill: var(--bg);
+  stroke: var(--fg-muted);
+  stroke-width: 1.3;
+  transition: fill var(--t-fast) var(--ease), stroke var(--t-fast) var(--ease);
+}
+
+.echo__node[data-t="quote"] .echo__c { fill: var(--fg); stroke: var(--fg); }
+.echo__node[data-t="word"] .echo__c { fill: var(--fg-muted); stroke: var(--fg-muted); }
+.echo__node[data-t="feel"] .echo__c { stroke: var(--tone-feel); }
+.echo__node[data-t="event"] .echo__c { stroke: var(--tone-fact); }
+.echo__node[data-t="pending"] .echo__c {
+  stroke: var(--mark);
+  stroke-dasharray: 2.6 3;
+}
+/* 已确认的 AI 节点：实线 + 勾 */
+.echo__node[data-t="pending"].is-confirmed .echo__c {
+  stroke-dasharray: none;
+  fill: color-mix(in srgb, var(--mark) 16%, var(--bg));
+}
+
+.echo__tick {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.echo__node:hover .echo__c { stroke: var(--mark); }
+.echo__node.is-sel .echo__c {
+  stroke: var(--mark);
+  stroke-width: 2.2;
+}
+.echo__node.is-sel .echo__t { fill: var(--mark); }
+
+.echo__t {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--fg-muted);
+  pointer-events: none;
+  transition: fill var(--t-fast) var(--ease);
+}
+.echo__node[data-t="quote"] .echo__t { fill: var(--fg); font-weight: 500; }
+.echo__node:hover .echo__t { fill: var(--fg); }
+
+.echo__node:focus { outline: none; }
+.echo__node:focus-visible .echo__c { stroke: var(--mark); stroke-width: 2.4; }
+.echo__node:focus-visible .echo__hit {
+  stroke: var(--mark);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+/* ---- 侧栏 ---- */
+.echo__panel {
+  padding: clamp(20px, 2.6vw, 32px);
+  min-height: 440px;
+}
+
+@media (max-width: 940px) {
+  .echo__panel { min-height: 0; }
+}
+
+.echo__empty { color: var(--fg-muted); }
+.echo__empty p:not(.index):not(.caption) {
+  font-size: 0.9375rem;
+  line-height: 1.82;
+  margin: 14px 0 0;
+  max-width: 28em;
+}
+
+.echo__pane { animation: rvIn var(--t-mid) var(--ease-out); }
+
+.echo__pt {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  line-height: 1.55;
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+
+.echo__pd {
+  font-size: 0.9rem;
+  line-height: 1.82;
+  color: var(--fg-muted);
+}
+
+.echo__alt {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-left: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+.echo__alt p:last-child {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--fg-muted);
+}
+
+.echo__origin {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: var(--bw) solid var(--line);
+}
+.echo__origin blockquote {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  padding-left: 14px;
+  border-left: 1px solid var(--mark);
+  color: var(--fg);
+}
+
+.echo__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: var(--bw) solid var(--line);
+}
+
+.echo__locked {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: var(--bw) solid var(--line);
+}
+
+/* ---- 页脚 ---- */
+.echo__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding-block: 16px;
+}
+.echo__foot .caption { margin: 0; }
