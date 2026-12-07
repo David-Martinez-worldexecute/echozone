@@ -1,0 +1,161 @@
+/* ============================================================
+   ECHOZONE — DESIGN SYSTEM / typography.css
+   ------------------------------------------------------------
+   8 级层级，每级职责单一。
+   中文优先：正文字号 ≥15.5px、行高 1.88、行长 ≤34em。
+   标题使用 text-wrap: balance，正文用 pretty。
+   ============================================================ */
+
+/* ==========================================================
+   0. 基座
+   ========================================================== */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  letter-spacing: 0.006em;
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================================
+   1. Display — 品牌大标题。仅首页、落地页、结语使用
+   ========================================================== */
+.display {
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   2. H1 — 页面标题。每页唯一
+   ========================================================== */
+h1, .h1 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   3. H2 — 章节标题。页面内的主要分段
+   阶段 1 起，四页自查由真实 h2 承担，不再用 .index 冒充
+   ========================================================== */
+h2, .h2 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.012em;
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   4. H3 — 模块标题
+   ========================================================== */
+h3, .h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+
+/* ==========================================================
+   5. Body — 正文
+   ========================================================== */
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+
+.prose {
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+.prose p + p { margin-top: 1.15em; }
+
+/* 导语：比正文大一级，颜色降一档 */
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.72;
+  color: var(--fg-muted);
+  font-weight: 400;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+/* ==========================================================
+   6. Caption — 说明文字
+   ========================================================== */
+.caption {
+  font-size: var(--fs-caption);
+  line-height: 1.62;
+  color: var(--fg-muted);
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+}
+
+/* ==========================================================
+   7. Index — 章节编号与数据标识
+   ========================================================== */
+.index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-index);
+  letter-spacing: var(--ls-index);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 强调版：用于章节编号本身（10px 小字，用 --mark 文字级色） */
+.index--mark { color: var(--mark); }
+
+/* ==========================================================
+   8. 工具类
+   ========================================================== */
+.serif { font-family: var(--font-serif); }
+.mono  { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tnum  { font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--fg-muted); }
+.faint { color: var(--fg-faint); }
+.mark  { color: var(--mark); }
+
+/* 下划线强调：编辑式细线 */
+.ul {
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 92%;
+  padding-bottom: 2px;
+}
+
+/* 悬挂标点：让两行末标点的墨迹边缘对齐，而非字格对齐 */
+.hang-punct {
+  hanging-punctuation: allow-end;
+}
+@supports not (hanging-punctuation: allow-end) {
+  .hang-punct { text-indent: -0.08em; }
+}
+
+/* ==========================================================
+   中文排版保护
+   ========================================================== */
+/* 避免标点出现在行首 */
+p, li, blockquote { line-break: strict; }
+/* 中英混排时数字与英文用等宽数字，避免跳动 */
+.tnum { font-variant-numeric: tabular-nums; }
