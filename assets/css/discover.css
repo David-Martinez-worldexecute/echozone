@@ -1,0 +1,166 @@
+/* ============================================================
+   ECHOZONE — 16 DISCOVER / 思想空间（人文空间）
+   编辑式专题排版，阅读舒适优先
+   ============================================================ */
+
+.dc-weekly {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0;
+  border: var(--bw) solid var(--line-strong);
+  margin-bottom: clamp(36px, 5vw, 70px);
+}
+
+@media (max-width: 880px) {
+  .dc-weekly { grid-template-columns: minmax(0, 1fr); }
+}
+
+.dc-weekly__l {
+  padding: clamp(24px, 3.4vw, 46px);
+  border-right: var(--bw) solid var(--line);
+}
+@media (max-width: 880px) {
+  .dc-weekly__l { border-right: 0; border-bottom: var(--bw) solid var(--line); }
+}
+
+.dc-weekly__l .index { color: var(--mark); }
+
+.dc-weekly__t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.024em;
+  font-weight: 500;
+  margin: 18px 0 20px;
+}
+
+.dc-weekly__d {
+  font-size: var(--fs-lead);
+  line-height: 1.82;
+  color: var(--fg-muted);
+  max-width: 30em;
+  margin: 0 0 28px;
+}
+
+.dc-weekly__r { padding: clamp(24px, 3.4vw, 40px); background: var(--field); }
+
+.dc-weekly__note p:not(.index) {
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: var(--fg-muted);
+  margin: 12px 0 16px;
+}
+.dc-weekly__note strong { color: var(--fg); font-weight: 500; }
+
+@media (max-width: 319px) {
+  .dc-weekly__l, .dc-weekly__r { padding: 12px; }
+  .dc-weekly__t { font-size: clamp(1.25rem, 7vw, 1.75rem); overflow-wrap: anywhere; }
+  .dc-weekly__d, .dc-weekly__note { min-width: 0; overflow-wrap: anywhere; }
+  .dc-weekly .btn { max-width: 100%; width: 100%; min-width: 0; display: flex; justify-content: space-between; padding-inline: 8px; gap: 4px; white-space: normal; }
+}
+
+.dc-cats { border-top: var(--bw) solid var(--line-strong); }
+
+.dc-cat {
+  border-bottom: var(--bw) solid var(--line);
+}
+
+.dc-cat__h {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  gap: var(--gutter);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding-block: clamp(18px, 2.4vw, 26px);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.dc-cat__h:hover { background: color-mix(in srgb, var(--fg) 3%, transparent); }
+.dc-cat__h:hover .dc-cat__t { color: var(--mark); }
+
+.dc-cat__n {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--fg-faint);
+}
+.dc-cat__h[aria-expanded="true"] .dc-cat__n { color: var(--mark); }
+
+.dc-cat__t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  margin: 0 0 6px;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.dc-cat__d {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+  margin: 0;
+  max-width: 44em;
+}
+
+.dc-cat__sign {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--fg-faint);
+}
+
+@media (max-width: 680px) {
+  .dc-cat__h { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .dc-cat__n { grid-column: 1; }
+}
+
+/* 展开内容 */
+.dc-cat__body {
+  padding-bottom: clamp(24px, 3vw, 40px);
+  animation: rvIn var(--t-mid) var(--ease-out);
+}
+
+.dc-pieces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+  border-top: var(--bw) solid var(--line);
+}
+
+.dc-piece {
+  padding: 20px clamp(16px, 2.4vw, 28px) 22px 0;
+  border-right: var(--bw) solid var(--line);
+  border-bottom: var(--bw) solid var(--line);
+}
+.dc-pieces > .dc-piece:last-child { border-right: 0; }
+
+@media (max-width: 680px) {
+  .dc-piece { border-right: 0; padding-right: 0; }
+}
+
+.dc-piece__k { color: var(--mark); display: block; margin-bottom: 11px; }
+
+.dc-piece__t {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.dc-piece__b {
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: var(--fg-muted);
+  margin: 0 0 14px;
+}
+
+.dc-piece__q {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  padding-left: 13px;
+  border-left: 1px solid var(--mark);
+  margin: 0 0 16px;
+}
