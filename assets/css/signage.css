@@ -1,0 +1,80 @@
+/* ============================================================
+   ECHOZONE — 04 SIGNAGE
+   品牌标志性符号：THE THREAD / 一根线
+   延伸 → 分叉 → 交汇 → 回到原点
+   ============================================================ */
+
+.thread-mark {
+  display: block;
+  overflow: visible;
+}
+.thread-mark path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* 生长动画 */
+.thread--grow path {
+  stroke-dasharray: var(--len, 240);
+  stroke-dashoffset: var(--len, 240);
+}
+.is-in .thread--grow path {
+  animation: threadGrow var(--t-reveal) var(--ease-out) forwards;
+}
+.is-in .thread--grow path:nth-child(2) { animation-delay: 180ms; }
+.is-in .thread--grow path:nth-child(3) { animation-delay: 360ms; }
+.is-in .thread--grow path:nth-child(4) { animation-delay: 540ms; }
+
+@keyframes threadGrow { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .thread--grow path { stroke-dashoffset: 0; animation: none !important; }
+}
+
+/* 徽标 */
+.brand__mark .thread-mark path { stroke-width: 1.6; }
+
+/* 首页主视觉：大尺寸线迹场 */
+.thread-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 390 / 262;
+  max-height: 48vh;
+}
+.thread-hero svg { width: 100%; height: 100%; overflow: visible; }
+
+.thread-hero .origin {
+  fill: var(--mark);
+  stroke: none;
+}
+.thread-hero .halo {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1;
+  opacity: 0.24;
+}
+.thread-hero .node {
+  fill: var(--bg);
+  stroke: var(--mark);
+  stroke-width: 1.6;
+  transition: r var(--t-fast) var(--ease), fill var(--t-fast) var(--ease);
+}
+.thread-hero .node:hover { fill: var(--mark); }
+
+/* 页脚线迹 */
+.thread-band {
+  width: 100%;
+  height: 44px;
+  overflow: hidden;
+  opacity: 0.5;
+}
+.thread-band path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
