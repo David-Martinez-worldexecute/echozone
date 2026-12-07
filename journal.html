@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的长卷 / JOURNAL — 此间 ECHOZONE</title>
+<meta name="description" content="时间轴、主题归档、原话回溯、时间折页与导出。你确认过的认知记录会在这里变厚。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/signage.css">
+<link rel="stylesheet" href="assets/css/journal.css">
+</head>
+<body data-space="archive">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="nav" data-nav="journal"></header>
+
+<main id="main">
+<section class="section section--tight">
+  <div class="shell">
+
+    <div class="chapter">
+      <span class="index">05 / JOURNAL</span>
+      <h1 class="h1">我的长卷</h1>
+      <p class="caption">
+        原话、已确认的理解与个人修订分别保留。
+        每次回看都可以另起一层，而不覆盖过去。
+      </p>
+    </div>
+
+    <!-- 工具条 -->
+    <h2 class="sr-only">我的记录</h2>
+    <div class="jn-tools">
+      <div class="jn-filters" role="group" aria-label="筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="cards" aria-pressed="false">镜像卡</button>
+        <button class="chip" data-filter="favorites" aria-pressed="false">已收藏</button>
+        <button class="chip" data-filter="folds" aria-pressed="false">时间折页</button>
+      </div>
+      <div class="spacer"></div>
+      <div class="row" style="gap:8px">
+        <button class="btn btn--sm" data-jn-export>导出</button>
+        <a class="btn btn--sm btn--primary" href="listen.html">新的表达</a>
+      </div>
+    </div>
+
+    <!-- 统计 -->
+    <div class="statline jn-stats" hidden data-jn-stats>
+      <div><div class="statline__v" data-s-entries>0</div><div class="statline__k">记录</div></div>
+      <div><div class="statline__v" data-s-cards>0</div><div class="statline__k">镜像卡</div></div>
+      <div><div class="statline__v" data-s-confirmed>0</div><div class="statline__k">已确认理解</div></div>
+      <div><div class="statline__v" data-s-folds>0</div><div class="statline__k">时间折页</div></div>
+    </div>
+
+    <!-- 列表 / 空状态 -->
+    <h2 class="sr-only">记录列表</h2>
+    <p class="caption jn-status" role="status" aria-live="polite" aria-atomic="true" data-jn-status></p>
+    <div data-jn-list tabindex="-1" aria-label="记录列表"></div>
+
+  </div>
+</section>
+
+<!-- 记录详情 + 时间折页 -->
+<section class="section section--tight" data-jn-detail hidden>
+  <div class="shell">
+    <hr class="rule rule--strong">
+    <div id="jn-detail-body" data-jn-detail-body></div>
+  </div>
+</section>
+
+</main>
+
+<footer data-footer></footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/core/contracts.js"></script>
+<script src="assets/js/services/reflections.js"></script>
+<script src="assets/js/services/api.js"></script>
+<script src="assets/js/ui/state.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/corpus.js"></script>
+<script src="assets/js/journal.js"></script>
+</body>
+</html>
