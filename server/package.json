@@ -1,0 +1,26 @@
+{
+  "name": "@echozone/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage 5 Fastify HTTP boundary; real database integration pending",
+  "engines": { "node": ">=24.23.0 <25" },
+  "scripts": {
+    "test:foundation": "node --test --test-reporter=spec tests/domain.test.mjs tests/security.test.mjs tests/auth-session.test.mjs tests/database-integers.test.mjs",
+    "test:http": "node --test --test-reporter=spec tests/http-boundary.test.mjs tests/session-repository.test.mjs",
+    "test:consent": "node --test --test-reporter=spec tests/consent-read.test.mjs tests/consent-repository.test.mjs",
+    "test:consent-write": "node --test --test-reporter=spec tests/consent-write.test.mjs tests/consent-write-repository.test.mjs",
+    "test:consent-put": "node --test --test-reporter=spec tests/consent-write-http.test.mjs",
+    "test:database-composition": "node --test --test-reporter=spec tests/database-config.test.mjs tests/database-client.test.mjs tests/bootstrap.test.mjs",
+    "test:session-revocation": "node --test --test-reporter=spec tests/auth-session-revocation.test.mjs tests/auth-session-revocation-repository.test.mjs",
+    "test:session-issuance": "node --test --test-reporter=spec tests/auth-session-issuance.test.mjs tests/auth-session-issuance-repository.test.mjs",
+    "test:auth-admission": "node --test --test-reporter=spec tests/auth-admission.test.mjs tests/auth-admission-composition.test.mjs",
+    "test:session-login": "node --test --test-reporter=spec tests/auth-login-service.test.mjs tests/auth-login-http.test.mjs",
+    "test:users-self": "node --test --test-reporter=spec tests/users-self.test.mjs tests/users-self-repository.test.mjs",
+    "test:sessions-read": "node --test --test-reporter=spec tests/sessions-read.test.mjs tests/sessions-read-repository.test.mjs",
+    "test:expressions-read": "node --test --test-reporter=spec tests/expressions-read.test.mjs tests/expressions-read-repository.test.mjs",
+    "typecheck": "tsc --project tsconfig.json"
+  },
+  "dependencies": { "fastify": "5.12.8", "pg": "8.23.1" },
+  "devDependencies": { "typescript": "6.0.3", "@types/node": "24.10.1", "@types/pg": "8.16.0" }
+}
