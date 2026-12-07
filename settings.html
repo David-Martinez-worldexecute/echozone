@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设置与隐私 / SETTINGS — 此间 ECHOZONE</title>
+<meta name="description" content="数据授权、长期记忆开关、整份导出与删除，以及此间的能力边界说明。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/signage.css">
+<link rel="stylesheet" href="assets/css/settings.css">
+</head>
+<body data-space="interface">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="nav" data-nav="settings"></header>
+
+<main id="main">
+<section class="section section--tight">
+  <div class="shell">
+
+    <div class="chapter">
+      <span class="index">08 / SETTINGS</span>
+      <h1 class="h1">设置与隐私</h1>
+      <p class="caption">
+        默认状态下，此间不保存你说的任何话。下面每一项都需要你主动打开，
+        也可以随时关掉——关掉即刻删除，不留副本。
+      </p>
+    </div>
+
+    <!-- 授权 -->
+    <div class="st-block">
+      <div class="st-block__h">
+        <span class="index">A</span>
+        <h2 class="h2">数据授权</h2>
+      </div>
+
+      <div class="st-rows">
+        <div class="st-row">
+          <div class="st-row__info">
+            <h3 class="st-row__t">长期保存我的记录</h3>
+            <p class="st-row__d">
+              允许把原话、我确认过的理解和镜像卡存在<strong>这台设备的浏览器里</strong>。
+              不上传服务器，不同步到云端。关闭时立即清空。
+            </p>
+          </div>
+          <button class="switch" data-consent="persist" role="switch" aria-checked="false"
+            aria-label="长期保存我的记录"><span class="switch__dot"></span></button>
+        </div>
+
+        <div class="st-row">
+          <div class="st-row__info">
+            <h3 class="st-row__t">允许汇集成认知地形</h3>
+            <p class="st-row__d">
+              允许把我<strong>已确认</strong>的内容按主题汇总，用于「自我探索」里的长期观察。
+              未确认的 AI 推测永远不参与汇集。
+            </p>
+          </div>
+          <button class="switch" data-consent="terrain" role="switch" aria-checked="false"
+            aria-label="允许汇集成认知地形"><span class="switch__dot"></span></button>
+        </div>
+
+        <div class="st-row">
+          <div class="st-row__info">
+            <h3 class="st-row__t">
+              参与匿名化主题库
+              <span class="tag tag--demo">未开放</span>
+            </h3>
+            <p class="st-row__d">
+              未来可能开放的公共主题阅读。即便开放，也需要你逐条勾选具体内容，
+              <strong>不会把私人倾诉默认变成公共内容</strong>。第一版不做社交功能。
+            </p>
+          </div>
+          <button class="switch" data-consent="anonymous" role="switch" aria-checked="false"
+            aria-disabled="true" aria-label="参与匿名化主题库，当前未开放"><span class="switch__dot"></span></button>
+        </div>
+      </div>
+
+      <div class="notice" style="margin-top:22px">
+        <span class="index" style="flex-shrink:0">当前</span>
+        <span data-consent-state>读取中…</span>
+      </div>
+    </div>
+
+    <!-- 我的数据 -->
+    <div class="st-block">
+      <div class="st-block__h">
+        <span class="index">B</span>
+        <h2 class="h2">我的数据</h2>
+      </div>
+
+      <div class="statline" style="margin-bottom:26px">
+        <div><div class="statline__v" data-stat-entries>0</div><div class="statline__k">记录</div></div>
+        <div><div class="statline__v" data-stat-cards>0</div><div class="statline__k">镜像卡</div></div>
+        <div><div class="statline__v" data-stat-folds>0</div><div class="statline__k">时间折页</div></div>
+        <div><div class="statline__v" data-stat-size>0</div><div class="statline__k">占用 KB</div></div>
+      </div>
+
+      <div class="row" style="gap:10px">
+        <button class="btn" data-export>导出为 JSON</button>
+        <button class="btn" data-wipe>整份删除</button>
+      </div>
+      <p class="caption" style="margin-top:14px;max-width:44em">
+        导出的文件包含你的原话与确认记录，请自行妥善保管。
+        「整份删除」是真删除：不做软删除、不留回收站、不保留匿名副本。
+      </p>
+    </div>
+
+    <!-- 外观 -->
+    <div class="st-block">
+      <div class="st-block__h">
+        <span class="index">C</span>
+        <h2 class="h2">外观</h2>
+      </div>
+      <div class="st-rows">
+        <div class="st-row">
+          <div class="st-row__info">
+            <h3 class="st-row__t">主题</h3>
+            <p class="st-row__d">沉浸空间（倾听与自我镜像）始终为深色，不受此设置影响。</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="主题">
+            <button class="seg__b" data-theme-set="auto" role="radio" aria-checked="true">跟随系统</button>
+            <button class="seg__b" data-theme-set="light" role="radio" aria-checked="false">浅色</button>
+            <button class="seg__b" data-theme-set="dark" role="radio" aria-checked="false">深色</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 边界 -->
+    <div class="st-block st-block--edge">
+      <div class="st-block__h">
+        <span class="index">D</span>
+        <h2 class="h2">能力边界</h2>
+      </div>
+      <div class="st-edges">
+        <div class="st-edge">
+          <p class="index">不是什么</p>
+          <p>此间<strong>不是心理咨询，也不是医疗服务</strong>。它不做诊断、不给治疗方案，
+            不能替代专业心理治疗或危机干预。</p>
+        </div>
+        <div class="st-edge">
+          <p class="index">AI 的位置</p>
+          <p>AI 在这里只负责<strong>提出可能的理解</strong>。它的输出全部标为推测，
+            附带依据和另一种可能，等你判断。你的判断才会被记录。</p>
+        </div>
+        <div class="st-edge">
+          <p class="index">遇到危险时</p>
+          <p>如果你正在考虑伤害自己，请优先联系现实中的支持：
+            身边的人、当地急救电话，或心理援助热线。
+            <strong>此间会让位，不会试图用对话留住你。</strong></p>
+        </div>
+        <div class="st-edge">
+          <p class="index">演示模式</p>
+          <p>当前版本的 AI 分析由<strong>人工撰写并审核的示例语料</strong>驱动，
+            不调用外部模型，界面会持续标注「演示」。你的文字不会离开这台设备。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer data-footer></footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/core/contracts.js"></script>
+<script src="assets/js/services/reflections.js"></script>
+<script src="assets/js/services/api.js"></script>
+<script src="assets/js/ui/state.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/settings.js"></script>
+</body>
+</html>
