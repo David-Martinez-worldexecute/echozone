@@ -1,0 +1,284 @@
+/* ============================================================
+   ECHOZONE — DESIGN SYSTEM / motion.css
+   ------------------------------------------------------------
+   计划书第四章要求的六个动效：
+   1. EchoThread       线迹生长（品牌符号）
+   2. ThoughtReveal    显影阶段切换
+   3. NodeGrowth       节点逐个出现
+   4. TerrainMotion    地形等高线浮现      ← 阶段 1 新增
+   5. TimeFold         折页层叠            ← 阶段 1 新增
+   6. QuietTransition  留白淡入
+
+   纪律：
+   - 只用 opacity / transform / stroke-dashoffset，不触发布局重排
+   - 全部可被 prefers-reduced-motion 降级
+   - 无持续装饰性动画（除语义明确的加载/录音指示）
+   ============================================================ */
+
+/* ==========================================================
+   0. 动效变量 + 减少动效降级
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast:   1ms;
+    --t-mid:    1ms;
+    --t-slow:   1ms;
+    --t-reveal: 1ms;
+  }
+}
+
+/* ==========================================================
+   1. EchoThread — 线迹生长
+   品牌符号：一条延伸、分叉、交汇、回到原点的红线
+   ========================================================== */
+.thread-mark { display: block; overflow: visible; }
+
+.thread-mark path {
+  fill: none;
+  stroke: var(--mark-deco);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.thread--grow path {
+  stroke-dasharray: var(--len, 240);
+  stroke-dashoffset: var(--len, 240);
+}
+.is-in .thread--grow path {
+  animation: echoThread var(--t-reveal) var(--ease-out) forwards;
+}
+.is-in .thread--grow path:nth-child(2) { animation-delay: 180ms; }
+.is-in .thread--grow path:nth-child(3) { animation-delay: 360ms; }
+.is-in .thread--grow path:nth-child(4) { animation-delay: 540ms; }
+
+@keyframes echoThread { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .thread--grow path { stroke-dashoffset: 0; animation: none !important; }
+}
+
+/* ==========================================================
+   2. ThoughtReveal — 显影阶段切换
+   ========================================================== */
+.reveal__panel { animation: thoughtReveal var(--t-slow) var(--ease-out); }
+
+@keyframes thoughtReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 关键词逐个出现 */
+.rv-word {
+  animation: thoughtReveal 620ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* 视角逐条出现 */
+.rv-view {
+  animation: thoughtReveal 700ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal__panel, .rv-word, .rv-view { animation: none; opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   3. NodeGrowth — 节点逐个出现（回声场 / 首页线迹场）
+   ========================================================== */
+.echo__node { transition: opacity var(--t-mid) var(--ease); }
+
+.echo__node.is-new {
+  animation: nodeGrow 520ms var(--ease-out) both;
+}
+
+@keyframes nodeGrow {
+  0%   { opacity: 0; transform: scale(0.86); transform-box: fill-box; transform-origin: center; }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echo__node.is-new { animation: none; }
+}
+
+/* 回声场连线：随节点一起淡入 */
+.echo__link {
+  animation: linkFade var(--t-slow) var(--ease-out) both;
+}
+@keyframes linkFade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .echo__link { animation: none; }
+}
+
+/* ==========================================================
+   4. TerrainMotion — 地形等高线浮现（阶段 1 新增）
+   ----------------------------------------------------------
+   设计意图：等高线由内向外逐层描出，像地图被慢慢绘出。
+   不阻塞交互：只在首次进入视口时播放一次。
+   ========================================================== */
+.tr-contour {
+  stroke-dasharray: var(--contour-len, 1200);
+  stroke-dashoffset: var(--contour-len, 1200);
+}
+
+.tr-map.is-drawn .tr-contour {
+  animation: terrainDraw 1400ms var(--ease-out) forwards;
+  animation-delay: var(--contour-d, 0ms);
+}
+
+@keyframes terrainDraw { to { stroke-dashoffset: 0; } }
+
+/* 节点：等高线之后浮现 */
+.tr-node { opacity: 0; }
+.tr-map.is-drawn .tr-node {
+  animation: terrainNodeIn 640ms var(--ease-out) forwards;
+  animation-delay: var(--node-d, 720ms);
+}
+
+@keyframes terrainNodeIn {
+  from { opacity: 0; transform: scale(0.7); transform-box: fill-box; transform-origin: center; }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-contour { stroke-dashoffset: 0; animation: none !important; }
+  .tr-node { opacity: 1; animation: none !important; }
+}
+
+/* ==========================================================
+   5. TimeFold — 折页层叠（阶段 1 新增）
+   ----------------------------------------------------------
+   设计意图：左右两层从中间折痕向两侧展开，表达「过去与现在」
+   被摊开在同一平面上。不用翻转 3D——那会掩盖文字。
+   ========================================================== */
+.jn-fold, .jr-fold { perspective: 1200px; }
+
+.jn-fold__side--past,
+.jr-fold__side--past {
+  transform-origin: right center;
+}
+.jn-fold__side--now,
+.jr-fold__side--now {
+  transform-origin: left center;
+}
+
+.fold-in .jn-fold__side--past,
+.fold-in .jr-fold__side--past {
+  animation: foldLeft 720ms var(--ease-out) both;
+}
+.fold-in .jn-fold__side--now,
+.fold-in .jr-fold__side--now {
+  animation: foldRight 720ms var(--ease-out) 120ms both;
+}
+.fold-in .jn-fold__crease,
+.fold-in .jr-fold__crease {
+  animation: foldCrease 420ms var(--ease-out) both;
+}
+
+@keyframes foldLeft {
+  from { opacity: 0; transform: rotateY(4deg) translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes foldRight {
+  from { opacity: 0; transform: rotateY(-4deg) translateX(8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes foldCrease {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-in * { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+/* ==========================================================
+   6. QuietTransition — 留白时刻淡入
+   ========================================================== */
+.quiet { animation: quietTransition 1400ms var(--ease-out); }
+
+@keyframes quietTransition {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet { animation: none; }
+}
+
+/* ==========================================================
+   7. 通用：滚动揭示
+   ========================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--t-reveal) var(--ease-out),
+              transform var(--t-reveal) var(--ease-out);
+  will-change: opacity, transform;
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ==========================================================
+   8. 语义明确的循环指示（仅两处，均表示「正在进行」）
+   ========================================================== */
+.loader {
+  width: 100%; height: 1px;
+  background: var(--line);
+  overflow: hidden;
+  position: relative;
+}
+.loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  background: var(--mark);
+  animation: loaderSweep 1.15s var(--ease) infinite;
+}
+@keyframes loaderSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(390%); }
+}
+
+.spinner {
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--line-strong);
+  border-top-color: var(--mark);
+  border-radius: 50%;
+  animation: spin 720ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader::after { animation: none; width: 100%; opacity: 0.4; }
+  .spinner { animation: none; }
+}
+
+/* Phase 2: one page-scoped policy for all six families; no input locks. */
+html:not(.is-ready) [data-reveal] { opacity: 1; transform: none; }
+html:is([data-motion="paused"], [data-motion-hidden]) :is(.thread--grow path, .reveal__panel, .rv-word, .rv-view, .echo__node, .echo__link, .tr-contour, .tr-node, .jn-fold__side--past, .jn-fold__side--now, .jr-fold__side--past, .jr-fold__side--now, .jn-fold__crease, .jr-fold__crease, .quiet) {
+  animation-play-state: paused !important;
+}
+html[data-motion="reduced"] { scroll-behavior: auto !important; }
+html[data-motion="reduced"] :is(.thread--grow path, .reveal__panel, .rv-word, .rv-view, .echo__node, .echo__link, .tr-contour, .tr-node, .jn-fold__side--past, .jn-fold__side--now, .jr-fold__side--past, .jr-fold__side--now, .jn-fold__crease, .jr-fold__crease, .quiet, [data-reveal], .lp-sheet *) {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion="reduced"] :is(.reveal__panel, .rv-word, .rv-view, .echo__node, .echo__link, .tr-node, .jn-fold__side--past, .jn-fold__side--now, .jr-fold__side--past, .jr-fold__side--now, .jn-fold__crease, .jr-fold__crease, .quiet, [data-reveal], .lp-sheet *) {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-motion="reduced"] :is(.thread--grow path, .tr-contour) { stroke-dashoffset: 0 !important; }
+.motion-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 20px; border-top: 1px solid var(--line); }
+.motion-controls > p { margin: 0; min-width: 0; flex: 1 1 16rem; }
+.motion-controls__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.motion-controls .btn { min-height: 44px; white-space: normal; }
+.motion-controls .btn[aria-pressed="true"] { border-color: var(--fg); }
+@media (max-width: 319px) { .motion-controls__actions { width: 100%; } .motion-controls .btn { flex: 1 1 100%; min-width: 0; } }
