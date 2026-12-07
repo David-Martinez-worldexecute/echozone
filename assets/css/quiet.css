@@ -1,0 +1,68 @@
+/* ============================================================
+   ECHOZONE — 08 QUIET MOMENT / 留白时刻
+   独立视觉语言：几乎什么都没有。
+   不庆祝、不推荐、不施加继续的压力。
+   ============================================================ */
+
+.quiet {
+  min-height: 72vh;
+  display: grid;
+  place-items: center;
+  border-top: var(--bw) solid var(--line);
+  padding-block: clamp(60px, 10vw, 140px);
+  animation: quietIn 1400ms var(--ease-out);
+}
+
+@keyframes quietIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet { animation: none; }
+}
+
+.quiet__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--s-5);
+  max-width: 44em;
+}
+
+.quiet__thread { opacity: 0.6; margin-bottom: var(--s-3); }
+
+.quiet__t {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.4vw, 3rem);
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 500;
+}
+
+.quiet__d {
+  font-size: 0.9375rem;
+  line-height: 2;
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+.quiet__acts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--s-3);
+}
+
+@media (max-width: 520px) {
+  .quiet__acts { width: 100%; flex-direction: column; }
+  .quiet__acts .btn { width: 100%; }
+}
+
+.quiet__note {
+  margin: 0;
+  max-width: 36em;
+  min-height: 1.6em;
+}
