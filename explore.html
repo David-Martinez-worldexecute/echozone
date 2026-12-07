@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自我探索 / EXPLORE — 此间 ECHOZONE</title>
+<meta name="description" content="认知地形：按主题浏览你授权过的长期观察，严格区分原始事实、AI 推测与你确认的内容。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/signage.css">
+<link rel="stylesheet" href="assets/css/terrain.css">
+</head>
+<body data-space="archive">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="nav" data-nav="explore"></header>
+
+<main id="main">
+<section class="section section--tight">
+  <div class="shell">
+
+    <div class="chapter">
+      <span class="index">04 / EXPLORE</span>
+      <h1 class="h1">认知地形</h1>
+      <p class="caption">
+        六块地形，来自你长期留下的内容。每个节点都标明了它是
+        <strong>事实</strong>、<strong>AI 推测</strong>还是<strong>你确认过的理解</strong>——
+        三者永远不混在一起。
+      </p>
+    </div>
+
+    <!-- 数据来源状态条 -->
+    <div class="tr-source" data-tr-source></div>
+
+    <!-- 地形 -->
+    <h2 class="sr-only">按主题浏览认知地形</h2>
+    <div class="tr-wrap">
+      <div class="tr-map" data-tr-map>
+        <svg data-tr-svg role="application" aria-label="认知地形图，可用 Tab 遍历主题区域"></svg>
+      </div>
+      <aside class="tr-side" data-tr-side></aside>
+    </div>
+
+    <!-- 维度切换 -->
+    <div class="tr-axis">
+      <h2 class="index" style="margin:0">浏览方式</h2>
+      <div class="row" style="gap:8px;margin-top:12px">
+        <button class="chip" data-axis="theme" aria-pressed="true">按主题</button>
+        <button class="chip" data-axis="time" aria-pressed="false">按时间</button>
+        <button class="chip" data-axis="trust" aria-pressed="false">按可信度</button>
+      </div>
+      <div data-tr-axis-view></div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer data-footer></footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/core/contracts.js"></script>
+<script src="assets/js/services/reflections.js"></script>
+<script src="assets/js/services/api.js"></script>
+<script src="assets/js/ui/state.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/corpus.js"></script>
+<script src="assets/js/terrain.js"></script>
+</body>
+</html>
