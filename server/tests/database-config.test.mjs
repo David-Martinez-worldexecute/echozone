@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseDatabaseConfig} from '../src/config/database.ts';
+const PASSWORD='fixture-only-password-for-local-qa';
+const valid=()=>({host:'127.0.0.1',port:55432,database:'echozone_phase5_qa',user:'echozone_qa',password:PASSWORD});
+const fixed=error=>error instanceof TypeError && error.message==='Explicit QA database configuration required.' && !error.message.includes(PASSWORD);
+test('explicit QA config freezes values and omits password from serialization',()=>{
+ const input=valid(),before=JSON.stringify(input),config=parseDatabaseConfig(input);
+ assert.equal(config.password,PASSWORD);assert.equal(config.host,'127.0.0.1');assert.equal(config.port,55432);assert.equal(config.database,'echozone_phase5_qa');assert.equal(config.user,'echozone_qa');
+ assert.ok(Object.isFrozen(config));assert.equal(JSON.stringify(input),before);assert.ok(!Object.keys(config).includes('password'));assert.ok(!JSON.stringify(config).includes(PASSWORD));assert.equal(Object.getOwnPropertyDescriptor(config,'password').enumerable,false);
+ assert.throws(()=>{config.password='changed';},TypeError);assert.equal(parseDatabaseConfig(config).password,PASSWORD);
+});
+for(const [name,value] of [['null',null],['undefined',undefined],['array',[]],['string',PASSWORD],['number',1],['boolean',true]])test('reject non-record '+name,()=>assert.throws(()=>parseDatabaseConfig(value),fixed));
+for(const field of ['host','port','database','user','password'])test('reject absent '+field,()=>{const v=valid();delete v[field];assert.throws(()=>parseDatabaseConfig(v),fixed);});
+for(const [field,value] of [['host','localhost'],['host','::1'],['host','192.0.2.1'],['port','55432'],['port',5432],['port',55432.1],['port',NaN],['database','postgres'],['user','postgres'],['password','short'],['password','x'.repeat(257)],['password',123],['password',null]])test('reject explicit target/value '+field+':'+String(value).slice(0,12),()=>assert.throws(()=>parseDatabaseConfig({...valid(),[field]:value}),fixed));
+for(const code of [0,1,9,10,13,31,127])test('reject password control '+code,()=>assert.throws(()=>parseDatabaseConfig({...valid(),password:'a'.repeat(20)+String.fromCharCode(code)}),fixed));
+for(const key of ['connectionString','ssl','max','PGHOST','ownerId','__proto_extra__'])test('reject extra '+key,()=>assert.throws(()=>parseDatabaseConfig({...valid(),[key]:'ignored'}),fixed));
+test('null-prototype own data accepted without mutation',()=>{const input=Object.assign(Object.create(null),valid());assert.equal(parseDatabaseConfig(input).password,PASSWORD);assert.equal(Object.getPrototypeOf(input),null);});
+test('inherited fields rejected',()=>assert.throws(()=>parseDatabaseConfig(Object.create(valid())),fixed));
+test('symbol fields rejected',()=>assert.throws(()=>parseDatabaseConfig({...valid(),[Symbol('secret')]:PASSWORD}),fixed));
+test('getters never evaluated',()=>{let reads=0;const v=valid();Object.defineProperty(v,'password',{get(){reads++;throw new Error(PASSWORD);}});assert.throws(()=>parseDatabaseConfig(v),fixed);assert.equal(reads,0);});
+test('throwing descriptor and prototype proxies normalize fixed error',()=>{for(const handler of [{ownKeys(){throw new Error(PASSWORD);}},{getOwnPropertyDescriptor(){throw new Error(PASSWORD);}},{getPrototypeOf(){throw new Error(PASSWORD);}}])assert.throws(()=>parseDatabaseConfig(new Proxy(valid(),handler)),fixed);});
+test('revoked config proxy normalizes fixed error',()=>{const p=Proxy.revocable(valid(),{});p.revoke();assert.throws(()=>parseDatabaseConfig(p.proxy),fixed);});
+test('password bytes including spaces and punctuation preserved',()=>{const password='  fixture password !@#=% 汉字  ';assert.equal(parseDatabaseConfig({...valid(),password}).password,password);});
