@@ -1,0 +1,294 @@
+/* ============================================================
+   ECHOZONE — 02 BASE
+   重置、排版基座、栅格、纸感
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  letter-spacing: 0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: none;
+}
+
+/* A single semantic surface per space keeps the background stable during theme changes. */
+body { background-image: none; }
+
+::selection { background: var(--selection); color: inherit; }
+
+img, svg, video { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button { background: none; border: 0; cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--mark);
+  outline-offset: 3px;
+  border-radius: var(--r-1);
+}
+
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------
+   TYPOGRAPHY
+   ------------------------------------------------------------ */
+
+.display {
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1, .h1 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2, .h2 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.012em;
+  font-weight: 500;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h3, .h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.72;
+  color: var(--fg-muted);
+  font-weight: 400;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.prose {
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.prose p + p { margin-top: 1.15em; }
+
+.caption {
+  font-size: var(--fs-caption);
+  line-height: 1.62;
+  color: var(--fg-muted);
+  letter-spacing: 0.01em;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-index);
+  letter-spacing: var(--ls-index);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.serif { font-family: var(--font-serif); }
+
+.mark { color: var(--mark); }
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* 下划线强调：编辑式，细 */
+.ul {
+  background-image: linear-gradient(var(--mark), var(--mark));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 92%;
+  padding-bottom: 2px;
+}
+
+/* ------------------------------------------------------------
+   LAYOUT / 12 列栅格
+   ------------------------------------------------------------ */
+
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--col), minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+/* 常用跨度 */
+.c-1 { grid-column: span 1; }
+.c-2 { grid-column: span 2; }
+.c-3 { grid-column: span 3; }
+.c-4 { grid-column: span 4; }
+.c-5 { grid-column: span 5; }
+.c-6 { grid-column: span 6; }
+.c-7 { grid-column: span 7; }
+.c-8 { grid-column: span 8; }
+.c-9 { grid-column: span 9; }
+.c-10 { grid-column: span 10; }
+.c-12 { grid-column: span 12; }
+
+.start-2 { grid-column-start: 2; }
+.start-3 { grid-column-start: 3; }
+.start-4 { grid-column-start: 4; }
+.start-5 { grid-column-start: 5; }
+.start-6 { grid-column-start: 6; }
+.start-7 { grid-column-start: 7; }
+.start-8 { grid-column-start: 8; }
+.start-9 { grid-column-start: 9; }
+
+.section {
+  padding-block: var(--section-y);
+  position: relative;
+}
+
+.section--tight { padding-block: clamp(40px, 5vw, 76px); }
+
+/* 章节标题行：编号 + 标题 + 说明 */
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: var(--bw) solid var(--line);
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+@media (min-width: 900px) {
+  .chapter {
+    grid-template-columns: 120px minmax(0, 1fr) minmax(0, 26em);
+    align-items: start;
+    gap: var(--gutter);
+  }
+}
+
+.rule {
+  height: var(--bw);
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+.rule--strong { background: var(--line-strong); }
+
+.hairline-v {
+  width: var(--bw);
+  background: var(--line);
+  align-self: stretch;
+}
+
+/* ------------------------------------------------------------
+   UTIL
+   ------------------------------------------------------------ */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px; left: 16px;
+  z-index: 999;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  font-size: var(--fs-caption);
+  transition: top var(--t-fast) var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+.stack > * + * { margin-top: var(--s-4); }
+.stack-lg > * + * { margin-top: var(--s-6); }
+.row { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+.row--between { justify-content: space-between; }
+.spacer { flex: 1; }
+
+.muted { color: var(--fg-muted); }
+.faint { color: var(--fg-faint); }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .md-12 { grid-column: span 12 !important; }
+  .md-full { grid-column: 1 / -1 !important; }
+  .hide-sm { display: none !important; }
+}
+
+@media (max-width: 1080px) {
+  .grid { gap: 16px; }
+}
+
+/* Extreme split windows: retain readable content and reachable navigation. */
+@media (max-width: 319px) {
+  body { --gutter: 8px; overflow-wrap: anywhere; }
+  .shell { padding-inline: 8px; }
+  .grid { gap: 8px; }
+  .grid > * { min-width: 0; }
+  .nav .nav__inner { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+  .nav .brand { min-width: 0; flex-shrink: 1; }
+  .nav .brand__name { min-width: 0; overflow-wrap: anywhere; }
+  .nav .nav__actions { margin-left: auto; }
+}
